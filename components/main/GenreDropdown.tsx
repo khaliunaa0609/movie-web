@@ -2,106 +2,20 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { Badge } from "../ui/badge";
 import Link from "next/link";
+import { getMovieGenres } from "@/utils/get-data";
+import { GenreResponseType } from "@/types";
 
-const GENRES = [
-  {
-    name: "Action",
-  },
-  {
-    name: "Adventure",
-  },
-  {
-    name: "Animation",
-  },
-  {
-    name: "Biography",
-  },
-  {
-    name: "Comedy",
-  },
-  {
-    name: "Crime",
-  },
-  {
-    name: "Documentary",
-  },
-  {
-    name: "Drama",
-  },
-  {
-    name: "Family",
-  },
-  {
-    name: "Fantasy",
-  },
-  {
-    name: "Film-Noir",
-  },
-  {
-    name: "Game-Show",
-  },
-  {
-    name: "History",
-  },
-  {
-    name: "Horror",
-  },
-  {
-    name: "Music",
-  },
-  {
-    name: "Musical",
-  },
-  {
-    name: "Mystery",
-  },
-  {
-    name: "News",
-  },
-  {
-    name: "Reality-TV",
-  },
-  {
-    name: "Romance",
-  },
-  {
-    name: "Sci-fi",
-  },
-  {
-    name: "Short",
-  },
-  {
-    name: "Sport",
-  },
-  {
-    name: "Talk-Show",
-  },
-  {
-    name: "Thriller",
-  },
-  {
-    name: "War",
-  },
-  {
-    name: "Western",
-  },
-];
+export async function GenreDropdown() {
+  const genresResponse: GenreResponseType = await getMovieGenres();
 
-export function GenreDropdown() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -115,9 +29,12 @@ export function GenreDropdown() {
         </DropdownMenuLabel>
         <p className="px-2">See list of movies by genre</p>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="hover:!bg-transparent flex flex-wrap w-[350px]">
-          {GENRES.map((genre) => (
-            <Link href="/genre">
+        <DropdownMenuItem className="hover:!bg-transparent max-w-[400px] flex flex-wrap">
+          {genresResponse.genres.map((genre) => (
+            <Link
+              key={genre.id}
+              href={`/genre?id=${genre.id}&name=${genre.name}`}
+            >
               <Badge variant="outline">
                 {genre.name}
                 <ChevronRight />

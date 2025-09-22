@@ -5,3 +5,5 @@ export * from "./Footer";
 export * from "./FooterContact";
 export * from "./MoviesContainer";
 export * from "./MovieCard";
+export * from "./HomePage"
+export * from "./HomePageSkeleton"

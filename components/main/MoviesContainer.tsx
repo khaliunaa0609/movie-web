@@ -15,6 +15,7 @@ export const MoviesContainer = ({ movies, title }: MoviesContainerProps) => {
           {movies.slice(0, 10).map((movie) => (
             <MovieCard
               key={movie.id}
+              id={movie.id}
               title={movie.title}
               score={movie.vote_average}
               image={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}

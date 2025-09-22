@@ -27,10 +27,10 @@ export const Footer = () => {
           <div className="flex flex-col gap-[12px]">
             Follow us
             <div className="flex gap-[12px] font-medium">
-              <a>Facebook</a>
-              <a>Instagram</a>
-              <a>Twitter</a>
-              <a>Youtube</a>
+              <a href="">Facebook</a>
+              <a href="">Instagram</a>
+              <a href="">Twitter</a>
+              <a href="">Youtube</a>
             </div>
           </div>
         </section>

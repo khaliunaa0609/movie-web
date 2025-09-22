@@ -13,6 +13,7 @@ type MovieCardProps = {
   title: string;
   score: number;
   image: string;
+  id: number;
 };
 
 export const MovieCard = ({ title, score, image }: MovieCardProps) => {

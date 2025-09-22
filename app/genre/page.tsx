@@ -1,4 +1,4 @@
-import { MovieCard } from "@/components/main";
+import { MovieCard, MoviesContainer } from "@/components/main";
 import { movieResponseType } from "@/types";
 import { getMoviesByGenreId } from "@/utils/get-data";
 
@@ -20,12 +20,13 @@ const Genre = async ({ searchParams }: GenrePageProps) => {
     <div>
       {name}
       <div className="flex flex-wrap gap-3">
-        {filteredMoviesResponse.results.slice(0, 10).map((movie) => (
+        {filteredMoviesResponse.results.map((movie) => (
           <MovieCard
             key={movie.id}
+            id={movie.id}
             title={movie.title}
             score={movie.vote_average}
-            image={movie.poster_path}
+            image={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
           />
         ))}
       </div>

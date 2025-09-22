@@ -35,7 +35,7 @@ export function MovieCarousel({ movies }: MovieCarouselProps) {
   }, [api]);
 
   return (
-    <>
+    <div className="relative">
       <Carousel setApi={setApi} className="w-max-[1440px] relative my-[40px]">
         <CarouselContent>
           {movies.slice(0, 3).map((movie, index) => (
@@ -48,7 +48,7 @@ export function MovieCarousel({ movies }: MovieCarouselProps) {
                       backgroundImage: `url(https://image.tmdb.org/t/p/original${movie.backdrop_path})`,
                     }}
                   >
-                    <div className="text-4xl font-semibold text-white drop-shadow-lg">
+                    {/* <div className="text-4xl font-semibold text-white drop-shadow-lg">
                       <p className="text-base">Now Playing:</p>
                       <h1 className="font-bold text-3xl  ">{movie.title}</h1>
                       <div className="flex ">
@@ -56,9 +56,8 @@ export function MovieCarousel({ movies }: MovieCarouselProps) {
                         <span className="text-large">{movie.vote_average}</span>
                         /10
                       </div>
-                      <p>{movie.overview}</p>
                       <button className="p-2 bg-white text-secondary-foreground"></button>
-                    </div>
+                    </div> */}
                   </CardContent>
                 </Card>
               </div>
@@ -68,7 +67,7 @@ export function MovieCarousel({ movies }: MovieCarouselProps) {
         <CarouselPrevious className="left-13" />
         <CarouselNext className="right-13" />
       </Carousel>
-      <div className="flex gap-2 absolute top-[635px] left-[50%]">
+      <div className="flex gap-2 absolute top-[95%] left-[50%]">
         {movies.slice(0, 3).map((movie, index) => (
           <div
             onClick={() => {
@@ -81,6 +80,6 @@ export function MovieCarousel({ movies }: MovieCarouselProps) {
           ></div>
         ))}
       </div>
-    </>
+    </div>
   );
 }
