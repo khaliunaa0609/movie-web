@@ -7,7 +7,7 @@ import { FiFilm } from "react-icons/fi";
 export const Header = () => {
   return (
     <header className="w-full">
-      <div className="max-w-[1280px] flex justify-between m-auto items-center py-3">
+      <div className="flex justify-between m-auto items-center py-3 mx-13">
         <a
           href=""
           className="flex gap-[8px] font-bold italic items-center text-indigo-700"
